@@ -63,8 +63,7 @@ public class OcrService {
             throw new ApiException(ErrorCode.COMMON500, "OCR 분석에 실패했습니다.");
         }
         if (ocrJob.getStatus() != OcrJobStatus.READY) {
-            // 409가 더 정확하지만, 현재 ErrorCode에 409가 없어서 429로 처리 (FE는 재시도/폴링)
-            throw new ApiException(ErrorCode.COMMON429, "OCR 분석이 아직 완료되지 않았습니다. 잠시 후 다시 시도해주세요.");
+            throw new ApiException(ErrorCode.OCR409, "OCR 분석이 아직 완료되지 않았습니다. 잠시 후 다시 시도해주세요.");
         }
 
         if (request == null || request.getOcrData() == null) {
